@@ -28,9 +28,9 @@ The archived genuine proof was generated with Primus Core SDK 0.3.9 on the verif
 
 ## Hosting configuration
 
-`vercel.json` targets the existing Vercel project and uses the serverless API in `api/control.mjs`. It serves `public/` as static assets. Hosted mode requires an Upstash Redis HTTPS URL and token for a dedicated free store, a random 32-byte hex `ACTNORA_GRANT_KEY`, and `ACTNORA_ORIGIN=https://actnora.vercel.app`. The optional `ACTNORA_OPERATOR_TOKEN` must be a separate random 32-byte hex secret. Configure secrets in the host environment only.
+`vercel.json` targets the existing Vercel project and uses the serverless API in `api/control.mjs`. It serves `public/` as static assets. Production uses the Upstash Free Redis store `actnora-ledger` through the Vercel Marketplace, with automatic paid upgrades disabled. The verified Free limits are 250 MB, 10 GB monthly bandwidth, and 500,000 monthly commands ([Upstash pricing](https://upstash.com/pricing/redis)). The server-only `ACTNORA_GRANT_KEY` is a random 32-byte hex key, and `ACTNORA_ORIGIN` is `https://actnora.vercel.app`. The optional `ACTNORA_OPERATOR_TOKEN` must be a separate random 32-byte hex secret. These values are configured in Vercel Production and are never pulled into the local workspace or frontend bundle.
 
-The local SQLite ledger is never used by the Vercel API. Before opening a hosted preview to public traffic, verify the live Redis adapter and its limits, and configure edge rate limits. The application applies per-session and global operation caps, but those do not replace edge limits against HTTP floods. No store was provisioned or deployment made during this stage.
+The local SQLite ledger is never used by the Vercel API. Hosted authorization, job, replay nonce, and audit history are committed together through one Redis Lua operation with a seven-day retention. Vercel's included Hobby firewall rule limits `/api/` production traffic to 120 requests per minute per IP. The API also applies a keyed-IP cap of 30 dynamic requests per minute plus requester and global daily caps. Storage failures fail closed. These limits reduce ordinary abuse; they do not guarantee availability against distributed denial of service or replace Vercel's platform protections.
 
 ## Fresh evidence
 
@@ -38,4 +38,4 @@ There is no public proof-generation API. The approved, private Primus Core SDK c
 
 See [architecture and security](ARCHITECTURE.md) and [verification results](TEST-RESULTS.md).
 
-The Vercel adapter also recognizes the Marketplace's `KV_REST_API_URL` and `KV_REST_API_TOKEN` names. After a separately verified deployment, run `node scripts/production-smoke.mjs` against the existing production hostname. Use `--local` and optionally `ACTNORA_SMOKE_PORT` for a loopback run. The smoke script only verifies the archived proof and writes sandbox records.
+The Vercel adapter also recognizes the Marketplace's `KV_REST_API_URL` and `KV_REST_API_TOKEN` names. Production is deployed at <https://actnora.vercel.app>. Run `node scripts/production-smoke.mjs` to verify the live workflow; it verifies the archived proof and writes only typed sandbox test records. `TEST-RESULTS.md` records the last production results and any remaining checks.

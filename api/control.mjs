@@ -2,7 +2,7 @@ import { createApi } from '../lib/http.mjs';
 import { redisLedger } from '../lib/ledger.mjs';
 
 let handler;
-export default async function handle(request) {
+async function handle(request) {
   try {
     if (!handler) {
       const { ACTNORA_GRANT_KEY, ACTNORA_ORIGIN, ACTNORA_OPERATOR_TOKEN, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, KV_REST_API_URL, KV_REST_API_TOKEN } = process.env;
@@ -15,3 +15,6 @@ export default async function handle(request) {
     return handler(request);
   } catch { return Response.json({error:'SERVICE_UNAVAILABLE'}, { status:503, headers:{'cache-control':'no-store'} }); }
 }
+
+// Vercel Node.js functions use the Web Request/Response handler contract.
+export default { fetch:handle };

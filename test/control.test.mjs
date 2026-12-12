@@ -99,6 +99,15 @@ test('HTTP workspace scenarios and public endpoint boundaries',async()=>{
   ledger.close();
 });
 
+test('Vercel-style relative request URL is anchored to configured origin',async()=>{
+  const ledger=sqliteLedger(':memory:');
+  const api=createApi({ledger,key,origin:'https://actnora.vercel.app',secure:true});
+  const response=await api({url:'/api/bootstrap?route=bootstrap',method:'GET',headers:new Headers(),body:null});
+  assert.equal(response.status,200);
+  assert.match(response.headers.get('set-cookie'),/; Secure(?:;|$)/i);
+  ledger.close();
+});
+
 test('external ledger errors fail closed and its endpoint is restricted',async()=>{
   assert.throws(()=>redisLedger('https://example.com','test'),/STORE_CONFIGURATION/);
   const ledger=redisLedger('https://example.upstash.io','test',async()=>new Response('error',{status:503}));

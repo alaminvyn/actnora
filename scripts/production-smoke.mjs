@@ -37,15 +37,16 @@ for (const [scenario,reason] of Object.entries({policy:'SPREAD_POLICY',missing:'
   tampered:'SIGNATURE',expired:'STALE_EVIDENCE',substitution:'ACTION_MISMATCH'})) {
   const {status,data}=await get('run',{body:{...base,scenario}});
   assert.equal(status,200);
+  assert.equal(data.record.outcome,'rejected');
   assert.equal(data.record.reason,reason);
-  assert.equal(data.record.result,null);
+  assert.ok(data.record.result == null);
   results[scenario]=reason;
 }
 const concurrent = await get('run',{body:{...base,scenario:'replay'}});
 assert.equal(concurrent.status,200);
 assert.equal(concurrent.data.record.outcome,'executed');
 assert.equal(concurrent.data.replay.reason,'REPLAY');
-assert.equal(concurrent.data.replay.result,null);
+assert.ok(concurrent.data.replay.result == null);
 const id=concurrent.data.record.result.id;
 assert.equal(concurrent.data.replay.grant.nonce,id);
 const history=await get('history');
