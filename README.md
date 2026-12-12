@@ -37,3 +37,5 @@ The local SQLite ledger is never used by the Vercel API. Before opening a hosted
 There is no public proof-generation API. The approved, private Primus Core SDK capture workflow is the only acquisition path. Once an operator obtains authorization for a new attempt, capture separately on the pinned native workstation and submit the genuine proof within the wall-clock freshness limit to POST `/api/run` with `mode:"fresh"`, `scenario:"allow"`, the action and policy, and a private operator bearer token. Use an HTTP client that reads its secret from a protected environment. The operator can request only sandbox actions from the same allowlist. Anonymous attempts at fresh execution are denied.
 
 See [architecture and security](ARCHITECTURE.md) and [verification results](TEST-RESULTS.md).
+
+The Vercel adapter also recognizes the Marketplace's `KV_REST_API_URL` and `KV_REST_API_TOKEN` names. After a separately verified deployment, run `node scripts/production-smoke.mjs` against the existing production hostname. Use `--local` and optionally `ACTNORA_SMOKE_PORT` for a loopback run. The smoke script only verifies the archived proof and writes sandbox records.

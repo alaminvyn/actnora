@@ -8,3 +8,5 @@
 /.env*
 /STAGE-04-FEASIBILITY.md
 /STAGE-05-RECOVERY.md
+.vercel
+.env*

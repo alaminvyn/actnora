@@ -17,3 +17,7 @@
 - Demo simulation never leaves its job ledger. No commands, URLs, external writes, trades, custody, or financial operations are accepted. The operator freshness path verifies an already obtained proof and has no billing or capture side effects.
 - The public API bounds request size, uses strict session cookies and same-origin enforcement, rate limits requests, and fails closed when storage is unavailable. Before external testing, enable host edge throttling and prevent untrusted access to signing/store credentials.
 - Compared with RouteWitness, Actnora uses Kraken as one evidence adapter. Its output is a decision and durable job, rather than a benchmark. Compared with VeilQuota, it enforces a specific agent action using signed external evidence rather than computing a confidential treasury policy.
+
+## Production integration controls
+
+Production uses Vercel's platform-supplied `x-forwarded-for` to enforce 30 dynamic API requests per minute per address, including across freshly minted sessions. The ledger stores a keyed fingerprint rather than the raw IP. Addresses missing a valid platform header share a bucket. The existing per-session and global budgets also apply. The replay exercise submits the same signed grant twice concurrently and requires one job and one replay rejection. Local verification covered both controls. A Vercel edge rule and a live durable-store smoke test remain pending.

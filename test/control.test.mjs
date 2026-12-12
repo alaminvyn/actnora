@@ -110,3 +110,19 @@ test('external ledger errors fail closed and its endpoint is restricted',async()
   assert.equal(response.status,503);
   assert.deepEqual(await response.json(),{error:'SERVICE_UNAVAILABLE'});
 });
+
+test('production rate limit applies across requester cookies and resets by minute',async()=>{
+  let now = 60_000;
+  const ledger = sqliteLedger(':memory:');
+  const api = createApi({ledger,key,now:()=>now,trustVercelProxy:true});
+  const url = 'https://actnora.vercel.app/api/bootstrap';
+  const boot = (ip) => api(new Request(url,{headers:{'x-forwarded-for':ip}}));
+  const requests = await Promise.all(Array.from({length:31},()=>boot('203.0.113.1')));
+  assert.equal(requests.filter(r=>r.status===200).length,30);
+  const blocked=requests.find(r=>r.status===429);
+  assert.equal(blocked.headers.get('retry-after'),'60');
+  assert.equal((await boot('203.0.113.2')).status,200);
+  now += 60_000;
+  assert.equal((await boot('203.0.113.1')).status,200);
+  ledger.close();
+});

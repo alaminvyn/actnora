@@ -1,0 +1,8 @@
+.env*
+/.actnora/
+/feasibility-private/
+/STAGE-*-RECOVERY.md
+/STAGE-04-FEASIBILITY.md
+/.git/
+/node_modules/
+/test/
