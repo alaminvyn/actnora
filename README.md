@@ -46,4 +46,6 @@ There is no public proof-generation API. The approved, private Primus Core SDK c
 
 See [architecture and security](ARCHITECTURE.md) and [verification results](TEST-RESULTS.md).
 
+For a short guided review, see [Reviewer guide](REVIEWER-GUIDE.md) or the [product overview PDF](deliverables/actnora-overview.pdf).
+
 The Vercel adapter also recognizes the Marketplace's `KV_REST_API_URL` and `KV_REST_API_TOKEN` names. Production is deployed at <https://actnora.vercel.app>. Run `node scripts/production-smoke.mjs` to verify the live workflow; it verifies the archived proof and writes only typed sandbox test records. `TEST-RESULTS.md` records the last production results and any remaining checks.
