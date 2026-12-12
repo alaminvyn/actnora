@@ -14,7 +14,7 @@
 </section>
 <section id="workspace" aria-labelledby="work-title">
 <div class="section-head"><div><p class="eyebrow">Operations console</p><h2 id="work-title">Feed control workspace</h2></div><span class="mode">Historical simulation</span></div>
-<p class="intro">A deterministic demo agent requests a local Kraken feed check or review. The workspace uses genuine archived evidence and evaluates its freshness at the recorded observation time. Grants expire on the current server clock.</p>
+<p class="intro">A deterministic demo agent proposes a sandbox Kraken feed check or review. The workspace verifies genuine archived Primus evidence, evaluates a versioned policy, and records the decision and any sandbox job. It does not call Kraken or trigger a live operation.</p>
 <div id="notice" class="notice" hidden role="alert"></div>
 <div class="workspace">
 <form id="composer" class="panel"><h3>Compose action</h3><p class="muted">Requester · <span id="requester">Deterministic demo agent</span></p>
@@ -46,7 +46,7 @@
 <section id="trust" class="split" aria-labelledby="trust-title"><div><p class="eyebrow">Trust boundaries</p><h2 id="trust-title">What the gate checks</h2></div><div>
 <p><strong>Primus:</strong> authenticates the selected HTTPS response fields and observation. Kraken remains the source of the underlying data.</p>
 <p><strong>Actnora:</strong> independently verifies the proof, evaluates a versioned policy, and signs a short-lived grant. The executor validates the grant and consumes its nonce as it records the sandbox job.</p>
-<p><strong>Demo scope:</strong> the agent is deterministic and has no storage or signing credentials. Jobs are local sandbox records. The execution receipt is an Actnora record.</p>
+<p><strong>Demo scope:</strong> the agent is deterministic and has no storage or signing credentials. Jobs are sandbox-only records in the durable ledger. The execution receipt is an Actnora record, not a Primus proof.</p>
 </div></section>
 </main>
 <footer class="shell footer"><a class="brand" href="#"><img src="/brand.svg" width="28" height="28" alt="">Actnora</a><a href="/wordmark.svg" download>Wordmark</a><a href="/logo.png" download>Logo PNG</a></footer>

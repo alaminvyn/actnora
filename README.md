@@ -2,7 +2,7 @@
 
 **Intelligence acts. Evidence authorizes.**
 
-Actnora is an evidence-bound execution gateway. A deterministic operations agent asks to queue a Kraken feed health check or review. The gateway independently verifies a genuine Primus proof, applies policy, signs a short-lived grant, and commits the sandbox job and nonce together.
+Actnora is an evidence-bound execution gateway. A deterministic demo agent proposes a Kraken feed health check or review. The gateway independently verifies a genuine Primus proof, applies policy, signs a short-lived grant, and commits the sandbox job and nonce together. The demo never calls Kraken or triggers a live operation.
 
 ## Run locally
 
@@ -23,6 +23,14 @@ Open <http://127.0.0.1:8787>. Local signing material and the SQLite ledger live 
 3. Select **Queue feed review** and run with review enabled. Disabling it in the policy blocks that action.
 4. In **Verify proof**, load the archive and verify it with the archived observation clock. Re-run with **Current server time** to see its freshness rejected.
 5. Independently verify the genuine archived proof with `node scripts/verify.mjs` or give that command the downloaded JSON path. The script rebuilds the Primus signing digest and checks the recovered signer. It does not connect to a service or read a credential.
+
+## Production reviewer captures
+
+These full-page captures show the live reviewer journey after a permitted sandbox job, policy rejection, history refresh, and archived-proof verification. The mobile capture was checked at a 390 px viewport with no horizontal overflow.
+
+![Actnora production desktop reviewer view](evidence/stage07/production-desktop.png)
+
+![Actnora production mobile reviewer view](evidence/stage07/production-mobile.png)
 
 The archived genuine proof was generated with Primus Core SDK 0.3.9 on the verified native MPC-TLS path. It contains public Kraken fields only. Archive decisions use the signed observation clock, while grants always expire on wall-clock time. The public client is deterministic.
 
