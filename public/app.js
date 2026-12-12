@@ -7,7 +7,7 @@ const labels = {
   ACTION_POLICY:'The selected policy disables this action', SOURCE:'The source does not match the approved endpoint',
   METADATA:'The required MPC-TLS metadata did not match', SCHEMA:'The extraction schema did not match',
   FIELDS:'Evidence fields were invalid', INVALID_EVIDENCE:'The supplied JSON could not be verified', ARCHIVE_TIME:'This observation is outside the archive replay clock',
-  SERVICE_UNAVAILABLE:'The executor store is unavailable', LIMIT:'This session reached its demo limit', UNAUTHORIZED:'The demo session expired. Reload to reconnect.',
+  SERVICE_UNAVAILABLE:'Sandbox storage is unavailable', LIMIT:'Demo request limit reached', UNAUTHORIZED:'Reload to start a new demo session',
 };
 const why = code => labels[code] || code || 'Unknown response';
 async function api(route,body) {
@@ -31,9 +31,9 @@ function showError(message) {
 }
 function decision(parent,record) {
   const ok = record.outcome === 'executed';
-  text(parent,'p',ok ? 'EXECUTED · Sandbox job queued' : 'REJECTED · '+why(record.reason),'decision'+(ok?'':' reject'));
-  if (ok) text(parent,'p','Job '+record.result.id+' · '+record.result.kind,'muted');
-  text(parent,'p','Policy '+record.policy.version + ' · '+format(record.at),'muted');
+  text(parent,'p',ok ? 'Sandbox job queued' : 'Rejected: '+why(record.reason),'decision'+(ok?'':' reject'));
+  if (ok) text(parent,'p','Job '+record.result.id+' ('+record.result.kind+')','muted');
+  text(parent,'p','Policy '+record.policy.version + ' ('+format(record.at)+')','muted');
   const details = document.createElement('details');
   text(details,'summary','Inspect decision record');
   text(details,'pre',JSON.stringify(record,null,2));
@@ -43,11 +43,11 @@ async function history() {
   const result = await api('history');
   const list = $('history');
   list.replaceChildren();
-  if (!result.history.length) text(list,'p','No decisions recorded in this session.','muted');
+  if (!result.history.length) text(list,'p','No decisions in this session','muted');
   for (const item of result.history) {
     const row = document.createElement('article');
     text(row,'strong',item.outcome.toUpperCase(),'decision'+(item.outcome==='executed'?'':' reject'));
-    text(row,'span',item.proposal.action.kind + (item.reason ? ' · '+why(item.reason) : ''));
+    text(row,'span',item.proposal.action.kind + (item.reason ? ': '+why(item.reason) : ''));
     text(row,'time',format(item.at));
     const details = document.createElement('details');
     text(details,'summary','Inspect record');
@@ -82,12 +82,12 @@ $('verify-form').addEventListener('submit',async event=>{
   $('verify-button').disabled = true;
   try {
     let proof;
-    try { proof = JSON.parse($('proof').value); } catch { throw new Error('Enter valid attestation JSON.'); }
+    try { proof = JSON.parse($('proof').value); } catch { throw new Error('Enter valid attestation JSON'); }
     const mode = $('verify-mode').value;
     const value = await api('verify',{proof,mode});
     $('verify-result').textContent = value.verified
-      ? 'Verified · '+mode+' clock · '+value.evidence.evidence
-      : 'Rejected · '+why(value.reason);
+      ? 'Verified using the '+(mode === 'historical' ? 'archive clock' : 'server clock')+': '+value.evidence.evidence
+      : 'Rejected: '+why(value.reason);
   } catch (e) { $('verify-result').textContent = e.message; }
   finally { $('verify-button').disabled = false; }
 });
@@ -98,7 +98,7 @@ async function init() {
     $('observed').textContent = format(data.archive.observedAt);
     $('observed-spread').textContent = (data.archive.spreadMilliBps/1000).toFixed(3)+' bps';
     $('digest').textContent = data.archive.evidence;
-    $('verification').textContent = 'Verified · native MPC-TLS';
+    $('verification').textContent = 'Verified MPC-TLS proof';
     $('fields').textContent = JSON.stringify(data.archive.data,null,2);
     for (const id of ['run','refresh','archive','verify-button']) $(id).disabled = false;
     await history();
