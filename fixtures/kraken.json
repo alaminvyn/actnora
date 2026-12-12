@@ -1,0 +1,114 @@
+{
+  "recipient": "0x0000000000000000000000000000000000000000",
+  "request": {
+    "url": "https://api.kraken.com/0/public/Depth?pair=XBTUSDT&count=20",
+    "header": "",
+    "method": "GET",
+    "body": ""
+  },
+  "reponseResolve": [
+    {
+      "keyName": "bids_0_price",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.bids[0][0]"
+    },
+    {
+      "keyName": "bids_0_quantity",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.bids[0][1]"
+    },
+    {
+      "keyName": "bids_0_levelTime",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.bids[0][2]"
+    },
+    {
+      "keyName": "bids_1_price",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.bids[1][0]"
+    },
+    {
+      "keyName": "bids_1_quantity",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.bids[1][1]"
+    },
+    {
+      "keyName": "bids_1_levelTime",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.bids[1][2]"
+    },
+    {
+      "keyName": "bids_2_price",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.bids[2][0]"
+    },
+    {
+      "keyName": "bids_2_quantity",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.bids[2][1]"
+    },
+    {
+      "keyName": "bids_2_levelTime",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.bids[2][2]"
+    },
+    {
+      "keyName": "asks_0_price",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.asks[0][0]"
+    },
+    {
+      "keyName": "asks_0_quantity",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.asks[0][1]"
+    },
+    {
+      "keyName": "asks_0_levelTime",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.asks[0][2]"
+    },
+    {
+      "keyName": "asks_1_price",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.asks[1][0]"
+    },
+    {
+      "keyName": "asks_1_quantity",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.asks[1][1]"
+    },
+    {
+      "keyName": "asks_1_levelTime",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.asks[1][2]"
+    },
+    {
+      "keyName": "asks_2_price",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.asks[2][0]"
+    },
+    {
+      "keyName": "asks_2_quantity",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.asks[2][1]"
+    },
+    {
+      "keyName": "asks_2_levelTime",
+      "parseType": "",
+      "parsePath": "$.result.XBTUSDT.asks[2][2]"
+    }
+  ],
+  "data": "{\"asks_0_levelTime\":\"1797086522\",\"asks_0_price\":\"48134.30000\",\"asks_0_quantity\":\"0.057\",\"asks_1_levelTime\":\"1797086522\",\"asks_1_price\":\"48134.40000\",\"asks_1_quantity\":\"0.226\",\"asks_2_levelTime\":\"1797086522\",\"asks_2_price\":\"48134.80000\",\"asks_2_quantity\":\"0.045\",\"bids_0_levelTime\":\"1797086522\",\"bids_0_price\":\"48125.70000\",\"bids_0_quantity\":\"0.056\",\"bids_1_levelTime\":\"1797086522\",\"bids_1_price\":\"48125.60000\",\"bids_1_quantity\":\"0.223\",\"bids_2_levelTime\":\"1797086522\",\"bids_2_price\":\"48124.00000\",\"bids_2_quantity\":\"0.025\"}",
+  "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.bids[0][0]\",\"reveal_id\":\"bids_0_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.bids[0][1]\",\"reveal_id\":\"bids_0_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.bids[0][2]\",\"reveal_id\":\"bids_0_levelTime\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.bids[1][0]\",\"reveal_id\":\"bids_1_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.bids[1][1]\",\"reveal_id\":\"bids_1_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.bids[1][2]\",\"reveal_id\":\"bids_1_levelTime\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.bids[2][0]\",\"reveal_id\":\"bids_2_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.bids[2][1]\",\"reveal_id\":\"bids_2_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.bids[2][2]\",\"reveal_id\":\"bids_2_levelTime\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.asks[0][0]\",\"reveal_id\":\"asks_0_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.asks[0][1]\",\"reveal_id\":\"asks_0_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.asks[0][2]\",\"reveal_id\":\"asks_0_levelTime\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.asks[1][0]\",\"reveal_id\":\"asks_1_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.asks[1][1]\",\"reveal_id\":\"asks_1_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.asks[1][2]\",\"reveal_id\":\"asks_1_levelTime\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.asks[2][0]\",\"reveal_id\":\"asks_2_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.asks[2][1]\",\"reveal_id\":\"asks_2_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.result.XBTUSDT.asks[2][2]\",\"reveal_id\":\"asks_2_levelTime\"}]",
+  "timestamp": 1797086525141,
+  "additionParams": "{\"algorithmType\":\"mpctls\"}",
+  "attestors": [
+    {
+      "attestorAddr": "0x5ed3176045f68617b0958a61ac1868875c98c14d",
+      "url": "https://primuslabs.xyz"
+    }
+  ],
+  "signatures": [
+    "0x4136f2532c1aa3417c0d5fcc94aa45d91792c0ad2a933d17534e87b0da527ade2a5d6c30048e2cf5f521cc5e65cdbb4454aae41aa73522115b1027314b3f5f6f1b"
+  ]
+}

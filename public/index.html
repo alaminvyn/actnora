@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actnora — Evidence-bound execution</title>
+<meta name="description" content="Verify external evidence before authorizing an agent action.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script></head>
+<body>
+<header class="top"><div class="shell bar"><a class="brand" href="#"><img src="/brand.svg" width="34" height="34" alt=""><span>Actnora</span></a><nav aria-label="Primary"><a href="#workspace">Workspace</a><a href="#verify">Verify proof</a><a href="#trust">Trust model</a></nav></div></header>
+<main class="shell">
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">Evidence-bound agent execution</p><h1 id="title">Intelligence acts.<br>Evidence authorizes.</h1><p class="lede">Verify what an agent saw. Define what it may do. Record what actually ran.</p><a class="primary" href="#workspace">Open workspace <span aria-hidden="true">↘</span></a></div>
+<figure><img src="/flow.svg" width="520" height="228" alt="Proposal and verified evidence meet at a policy gate before reaching the execution ledger."><figcaption>Proposal + evidence → policy → sandbox job</figcaption></figure>
+</section>
+<section id="workspace" aria-labelledby="work-title">
+<div class="section-head"><div><p class="eyebrow">Operations console</p><h2 id="work-title">Feed control workspace</h2></div><span class="mode">Historical simulation</span></div>
+<p class="intro">A deterministic demo agent requests a local Kraken feed check or review. The workspace uses genuine archived evidence and evaluates its freshness at the recorded observation time. Grants expire on the current server clock.</p>
+<div id="notice" class="notice" hidden role="alert"></div>
+<div class="workspace">
+<form id="composer" class="panel"><h3>Compose action</h3><p class="muted">Requester · <span id="requester">Deterministic demo agent</span></p>
+<label for="action">Allowed action</label><select id="action" required><option value="queue-feed-check">Queue feed health check</option><option value="queue-feed-review">Queue feed review</option></select>
+<label for="scenario">Test scenario</label><select id="scenario">
+<option value="allow">Verified evidence</option><option value="policy">Policy denial</option><option value="missing">Missing evidence</option><option value="tampered">Tampered proof</option><option value="expired">Expired evidence</option><option value="substitution">Action substitution</option><option value="replay">Replay attempt</option>
+</select>
+<fieldset><legend>Policy configuration</legend>
+<div class="form-row"><div><label for="spread">Max spread (bps)</label><input id="spread" type="number" min="0" max="50" step=".001" value="50" required></div>
+<div><label for="freshness">Freshness (seconds)</label><input id="freshness" type="number" min="1" max="120" step="1" value="120" required></div></div>
+<label class="check"><input id="review" type="checkbox" checked> Allow feed review jobs</label>
+</fieldset>
+<button type="submit" id="run" class="primary" disabled>Evaluate and execute</button>
+</form>
+<div class="panel evidence"><h3>Evidence inspector</h3><p class="muted">Kraken · public XBT/USDT order book</p>
+<dl class="facts"><div><dt>Observation</dt><dd id="observed">Loading archive…</dd></div><div><dt>Best bid / ask spread</dt><dd id="observed-spread">—</dd></div><div><dt>Evidence digest</dt><dd><code id="digest">—</code></dd></div><div><dt>Verification</dt><dd id="verification">—</dd></div></dl>
+<details><summary>Inspect extracted fields</summary><pre id="fields">—</pre></details>
+<a class="text-link" href="/api/proof" download>Download genuine proof ↓</a>
+</div>
+<div class="panel result"><h3>Authorization and execution</h3><div id="result" aria-live="polite"><p class="muted">Run a scenario to see the decision and any job written to the ledger.</p></div></div>
+</div>
+<div class="history-head"><h3>Execution history</h3><button class="secondary" id="refresh" type="button" disabled>Refresh history</button></div>
+<div id="history" class="history" aria-live="polite"><p class="muted">No decisions recorded in this session.</p></div>
+</section>
+<section id="verify" class="split" aria-labelledby="verify-title"><div><p class="eyebrow">Independent inspection</p><h2 id="verify-title">Verify a proof</h2><p>Inspect the signature, pinned source, extraction schema, and observation time. The verifier does not issue a grant or queue a job.</p></div>
+<form id="verify-form" class="panel"><label for="proof">Primus attestation JSON</label><textarea id="proof" rows="5" maxlength="22000" placeholder="Paste a Primus attestation or load the archive."></textarea>
+<label for="verify-mode">Evaluation clock</label><select id="verify-mode"><option value="historical">Archived observation</option><option value="fresh">Current server time</option></select>
+<div class="buttons"><button class="secondary" id="archive" type="button" disabled>Load archive</button><button class="primary" type="submit" id="verify-button" disabled>Verify proof</button></div><p id="verify-result" role="status"></p></form></section>
+<section id="trust" class="split" aria-labelledby="trust-title"><div><p class="eyebrow">Trust boundaries</p><h2 id="trust-title">What the gate checks</h2></div><div>
+<p><strong>Primus:</strong> authenticates the selected HTTPS response fields and observation. Kraken remains the source of the underlying data.</p>
+<p><strong>Actnora:</strong> independently verifies the proof, evaluates a versioned policy, and signs a short-lived grant. The executor validates the grant and consumes its nonce as it records the sandbox job.</p>
+<p><strong>Demo scope:</strong> the agent is deterministic and has no storage or signing credentials. Jobs are local sandbox records. The execution receipt is an Actnora record.</p>
+</div></section>
+</main>
+<footer class="shell footer"><a class="brand" href="#"><img src="/brand.svg" width="28" height="28" alt="">Actnora</a><a href="/wordmark.svg" download>Wordmark</a><a href="/logo.png" download>Logo PNG</a></footer>
+</body></html>

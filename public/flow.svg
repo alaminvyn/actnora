@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 228" role="img" aria-label="A proposal and independently verified evidence converge at a gate before the execution ledger.">
+<defs><pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0v17" fill="none" stroke="#f8ead9" opacity=".1"/></pattern></defs>
+<rect width="520" height="228" fill="#2a2723"/><rect x="16" y="16" width="488" height="196" fill="url(#grid)" stroke="#51463b"/>
+<g fill="none" stroke="#b6a798" stroke-width="1.5"><path d="M106 74h65l36 40m-101 40h65l36-40m103 0h104"/><circle cx="86" cy="74" r="19"/><circle cx="86" cy="154" r="19"/><path d="M78 74h16m-8-8v16m-9 72 6 6 12-13"/><rect x="417" y="94" width="32" height="40"/><path d="M424 104h18m-18 9h18m-18 9h11"/></g>
+<path d="m258 69 49 23v45l-49 23-49-23V92z" fill="#3b3024" stroke="#dc9a43" stroke-width="2"/>
+<path d="m244 115 10 10 20-22" fill="none" stroke="#f8ba65" stroke-width="4"/>
+<g fill="#e5d8c8" font-family="monospace" font-size="10" letter-spacing="1"><text x="54" y="45">PROPOSAL</text><text x="54" y="187">EVIDENCE</text><text x="230" y="187">POLICY</text><text x="399" y="156">LEDGER</text></g></svg>

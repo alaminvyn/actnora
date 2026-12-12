@@ -1,0 +1,10 @@
+/.env.backend
+/STAGE-03-RECOVERY.md
+/feasibility-private/
+
+/.actnora/
+/node_modules/
+/.vercel/
+/.env*
+/STAGE-04-FEASIBILITY.md
+/STAGE-05-RECOVERY.md
