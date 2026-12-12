@@ -3,10 +3,10 @@
 - Node 24.24.0 ARM64. Five automated suites passed using the genuine Stage 04 archive. Coverage includes signature and metadata tampering, source and schema mismatch, missing or altered fields, expiry, policy and scope denial, requester mismatch, exact-action substitution, grant replay, SQLite persistence, duplicate submissions through separate SQLite connections, identity and origin checks, and simulated hosted-store outage.
 - Desktop browser (1280 px): verified archive, queued both feed-health and feed-review jobs, and rejected the archived evidence under the current clock.
 - Mobile browser (390 px): archived proof verification passed, a duplicate grant was rejected, and the final result fit the viewport without horizontal scrolling.
-- Dependency audit reported zero known vulnerabilities for the pinned production dependency graph. Frontend and repository content were checked for configured Primus credentials and the local signing key. Live Redis and deployment tests remain pending.
+- Dependency audit reported zero known vulnerabilities for the pinned production dependency graph. Frontend and repository content were checked for configured Primus credentials and the local signing key. The production checks are recorded below.
 - Historical Primus allowance is 99 after the Stage 04 capture. Stage 05 used zero attestations.
 
-## Stage 06 production verification — 2026-12-12
+## Stage 06 production verification (2026-12-12)
 
 - **Free persistence:** Provisioned the Upstash Marketplace Free plan as `actnora-ledger`, with `autoUpgrade=false`, linked to the existing Vercel `actnora` project. Production variables were confirmed by name only; no values were pulled locally or exposed in the frontend. Published one Vercel Hobby firewall rule: production `/api/` limit 120 requests per 60 seconds per IP. Live status reports one active rule.
 - **Deployment:** Vercel production deployment `dpl_FNkvbUegb1KYaEpvGVyiJzPdfTFW` is Ready and aliased to <https://actnora.vercel.app>. The Vercel Node.js adapter was corrected to the documented Web `fetch` handler. A path-only request URL fallback is anchored to the canonical configured origin. Seven local automated suites pass, including both compatibility checks.
@@ -16,7 +16,7 @@
 - **Attestations and costs:** No new Primus attestations used; last verified remaining allowance is 99. Upstash resource was explicitly requested on its Free plan with paid auto-upgrade disabled. No payment or billing authorization was made. Vercel inspection showed plan-default build compute; account-level billing consumption was not available to this session.
 - **Limits:** Production deployment and APIs are live, but visual QA/screenshots and independent review remain outstanding. The security model still trusts Vercel, Upstash, the production server key holder and provider truth for Kraken's external records. The repository remains private and was not pushed.
 
-## Stage 07 final audit — 2026-12-12
+## Stage 07 final audit (2026-12-12)
 
 - **Production desktop journey:** Chromium at a 1440×1000 viewport loaded the live app, queued the allowed `queue-feed-review` sandbox action, loaded and verified the archived Primus proof through the reviewer form, selected policy denial, and confirmed both outcomes in refreshed history. Final capture is 1425×2644 CSS pixels; document width stayed within the viewport.
 - **Production mobile journey:** Chromium at 390×844 completed the same allow → proof verification → policy denial → history review workflow using `queue-feed-check`. Document/body widths were both 390 px, with no horizontal overflow. Full-page capture is 390×3560.
@@ -26,4 +26,3 @@
 - **Focused regression:** The desktop/mobile live journey exercised allowed execution, policy rejection, evidence verification, and persistent history after the mobile layout correction. Measured document widths were 1425/1440 and 390/390. Existing Stage 06 proof, concurrency, authorization, and rate-limit evidence was reused; no full suite was rerun.
 - **Screenshots:** `evidence/stage07/production-desktop.png` and `evidence/stage07/production-mobile.png`; both are excluded from Vercel deployment packaging. The captures contain public proof data and sandbox records only.
 - **Release:** Meaningful visual/claim corrections deployed as Ready production deployment `dpl_9cfeg48iVyqPYT5R3Ty18zS3GQ2g`, aliased to <https://actnora.vercel.app>. Redis, credentials, firewall, proof, and Vercel project were reused. No new attestation, paid service, resource, or repository publication occurred.
-- **Honest quality scores (/10):** originality 8; technical depth 9; Primus integration 9; practical utility 8; feasibility 9; interface/completeness 9; security 8; independent verifiability 9. Mean 8.6/10. The 9+ overall target is not met: the demo intentionally stops at sandbox actions, external provider truth and hosting remain trust assumptions, and the product does not yet integrate with a live agent or operational executor.

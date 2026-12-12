@@ -1,6 +1,6 @@
 # Actnora
 
-**Intelligence acts. Evidence authorizes.**
+**AI agent authorization powered by Primus zkTLS**
 
 Actnora is an evidence-bound execution gateway. A deterministic demo agent proposes a Kraken feed health check or review. The gateway independently verifies a genuine Primus proof, applies policy, signs a short-lived grant, and commits the sandbox job and nonce together. The demo never calls Kraken or triggers a live operation.
 
@@ -21,7 +21,7 @@ Open <http://127.0.0.1:8787>. Local signing material and the SQLite ledger live 
 1. Open **Workspace** and run **Verified evidence**. One durable sandbox feed-health job and an audit entry appear.
 2. Try **Policy denial**, **Missing evidence**, **Tampered proof**, **Expired evidence**, and **Action substitution**. The result and history identify the reason. **Replay attempt** executes a new grant once and rejects the duplicate.
 3. Select **Queue feed review** and run with review enabled. Disabling it in the policy blocks that action.
-4. In **Verify proof**, load the archive and verify it with the archived observation clock. Re-run with **Current server time** to see its freshness rejected.
+4. In **Verify a proof**, load the archive and verify it with the archived observation clock. Select **Current server time** to check why the archive is too old for a live decision.
 5. Independently verify the genuine archived proof with `node scripts/verify.mjs` or give that command the downloaded JSON path. The script rebuilds the Primus signing digest and checks the recovered signer. It does not connect to a service or read a credential.
 
 ## Production reviewer captures
